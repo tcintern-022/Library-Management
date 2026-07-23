@@ -35,6 +35,32 @@ class BookUpdate(BaseModel):
 class BookResponse(BookBase):
     id: int
     created_at: datetime
+    owner_id: Optional[int] = None
 
     class Config:
         from_attributes = True  # allows returning SQLAlchemy objects directly
+
+
+# ---------- Auth schemas ----------
+
+class UserCreate(BaseModel):
+    username: str = Field(..., min_length=3, example="mahad")
+    password: str = Field(..., min_length=6, example="strongpassword123")
+
+
+class UserResponse(BaseModel):
+    id: int
+    username: str
+    created_at: datetime
+
+    class Config:
+        from_attributes = True
+
+
+class Token(BaseModel):
+    access_token: str
+    token_type: str = "bearer"
+
+
+class TokenData(BaseModel):
+    username: Optional[str] = None
